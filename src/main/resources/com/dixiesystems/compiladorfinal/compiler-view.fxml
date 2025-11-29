@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8.0.171"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.dixiesystems.compiladorfinal.CompilerMenuController"
+            style="-fx-background-color: linear-gradient(to bottom, #faf5ff, #e9d5ff);">
+
+    <!-- BARRA SUPERIOR -->
+    <top>
+        <ToolBar style="-fx-background-color: #7c3aed; -fx-padding: 8;">
+            <Label text="  Compilador - Lenguajes y Autómatas I / II"
+                   style="-fx-text-fill: white; -fx-font-size: 16; -fx-font-weight: bold;"/>
+        </ToolBar>
+    </top>
+
+    <!-- CENTRO: explicación + entrada (izquierda) / menú de temas (derecha) -->
+    <center>
+        <HBox spacing="10.0">
+            <padding>
+                <Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/>
+            </padding>
+            <children>
+
+                <!-- Panel izquierdo: explicación y cuadro de entrada -->
+                <VBox spacing="8.0" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: rgba(248, 250, 252, 0.9);
+                             -fx-background-radius: 10;">
+                    <padding>
+                        <Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/>
+                    </padding>
+                    <children>
+                        <Label text="Explicación / instrucciones"
+                               style="-fx-font-size: 14;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: #4b0082;"/>
+                        <TextArea fx:id="infoArea"
+                                  wrapText="true"
+                                  editable="false"
+                                  VBox.vgrow="ALWAYS"
+                                  style="-fx-control-inner-background: #fdf4ff;
+                                         -fx-font-family: 'Segoe UI';
+                                         -fx-font-size: 13;"/>
+
+                        <Label text="Ingresa la expresión / ecuación / programa:"
+                               style="-fx-font-size: 13;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: #4b0082;"/>
+                        <TextField fx:id="inputField"
+                                   promptText="Escribe aquí la expresión o programa para el tema seleccionado..."
+                                   style="-fx-background-radius: 6;
+                                          -fx-font-family: 'Consolas';
+                                          -fx-font-size: 13;"/>
+
+                        <HBox spacing="10.0" alignment="CENTER_RIGHT">
+                            <children>
+                                <Button fx:id="resetButton"
+                                        text="Comenzar de nuevo"
+                                        onAction="#onReset"
+                                        style="-fx-background-color: #f97316;
+                                               -fx-text-fill: white;
+                                               -fx-font-weight: bold;
+                                               -fx-background-radius: 20;
+                                               -fx-padding: 6 14 6 14;"/>
+                                <Button fx:id="acceptButton"
+                                        text="Aceptar"
+                                        onAction="#onAccept"
+                                        disable="true"
+                                        style="-fx-background-color: #22c55e;
+                                               -fx-text-fill: white;
+                                               -fx-font-weight: bold;
+                                               -fx-background-radius: 20;
+                                               -fx-padding: 6 18 6 18;"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- Panel derecho: menú de temas -->
+                <VBox spacing="6.0"
+                      prefWidth="280"
+                      style="-fx-background-color: rgba(15, 23, 42, 0.95);
+                             -fx-background-radius: 10;">
+                    <padding>
+                        <Insets top="12.0" right="12.0" bottom="12.0" left="12.0"/>
+                    </padding>
+                    <children>
+                        <Label text="Temario"
+                               style="-fx-text-fill: white;
+                                      -fx-font-size: 16;
+                                      -fx-font-weight: bold;"/>
+
+                        <Separator/>
+
+                        <Label text="Lenguajes y Autómatas I"
+                               style="-fx-text-fill: #a5b4fc;
+                                      -fx-font-size: 13;
+                                      -fx-font-weight: bold;"/>
+
+                        <Button text="U1. Teoría de lenguajes formales"
+                                onAction="#onUnidad1_LF"
+                                wrapText="true"
+                                style="-fx-background-color: #06b6d4;
+                                       -fx-text-fill: white;
+                                       -fx-background-radius: 20;
+                                       -fx-padding: 6 10 6 10;"/>
+                        <Button text="U2. Expresiones regulares"
+                                onAction="#onUnidad2_ER"
+                                wrapText="true"
+                                style="-fx-background-color: #22c55e;
+                                       -fx-text-fill: white;
+                                       -fx-background-radius: 20;
+                                       -fx-padding: 6 10 6 10;"/>
+                        <Button text="U3. Autómatas finitos"
+                                onAction="#onUnidad3_AF"
+                                wrapText="true"
+                                style="-fx-background-color: #eab308;
+                                       -fx-text-fill: black;
+                                       -fx-background-radius: 20;
+                                       -fx-padding: 6 10 6 10;"/>
+                        <Button text="U4. Análisis léxico"
+                                onAction="#onUnidad4_LEX"
+                                wrapText="true"
+                                style="-fx-background-color: #f97316;
+                                       -fx-text-fill: white;
+                                       -fx-background-radius: 20;
+                                       -fx-padding: 6 10 6 10;"/>
+                        <Button text="U5. Gramáticas"
+                                onAction="#onUnidad5_GRAM"
+                                wrapText="true"
+                                style="-fx-background-color: #6366f1;
+                                       -fx-text-fill: white;
+                                       -fx-background-radius: 20;
+                                       -fx-padding: 6 10 6 10;"/>
+                        <Button text="U6. Máquinas de Turing"
+                                onAction="#onUnidad6_MT"
+                                wrapText="true"
+                                style="-fx-background-color: #ec4899;
+                                       -fx-text-fill: white;
+                                       -fx-background-radius: 20;
+                                       -fx-padding: 6 10 6 10;"/>
+
+                        <Separator/>
+
+                        <Label text="Lenguajes y Autómatas II"
+                               style="-fx-text-fill: #a5b4fc;
+                                      -fx-font-size: 13;
+                                      -fx-font-weight: bold;"/>
+
+                        <Button text="U1. Análisis semántico"
+                                onAction="#onUnidad1_SEM"
+                                wrapText="true"
+                                style="-fx-background-color: #14b8a6;
+                                       -fx-text-fill: white;
+                                       -fx-background-radius: 20;
+                                       -fx-padding: 6 10 6 10;"/>
+                        <Button text="U2. Código intermedio (IR)"
+                                onAction="#onUnidad2_IR"
+                                wrapText="true"
+                                style="-fx-background-color: #0ea5e9;
+                                       -fx-text-fill: white;
+                                       -fx-background-radius: 20;
+                                       -fx-padding: 6 10 6 10;"/>
+                        <Button text="U3. Optimización"
+                                onAction="#onUnidad3_OPT"
+                                wrapText="true"
+                                style="-fx-background-color: #a855f7;
+                                       -fx-text-fill: white;
+                                       -fx-background-radius: 20;
+                                       -fx-padding: 6 10 6 10;"/>
+                        <Button text="U4. Código objeto"
+                                onAction="#onUnidad4_OBJ"
+                                wrapText="true"
+                                style="-fx-background-color: #f97373;
+                                       -fx-text-fill: white;
+                                       -fx-background-radius: 20;
+                                       -fx-padding: 6 10 6 10;"/>
+                    </children>
+                </VBox>
+
+            </children>
+        </HBox>
+    </center>
+
+</BorderPane>
